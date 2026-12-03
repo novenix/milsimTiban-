@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Operación Tibaná — Milsim Gelsoft Táctico (10 vs 10 &amp; 5 vs 5)</title>
+  <meta name="description" content="Experiencia inmersiva de Milsim Gelsoft en Tibaná, Boyacá: 1.6 hectáreas reales, mapa táctico estilo Squad, operaciones 10 vs 10 diurnas y nocturnas con apagón real." />
+  <meta property="og:title" content="Operación Tibaná — Milsim Gelsoft en Montaña Real" />
+  <meta property="og:description" content="20 jugadores, 4 horas día y noche, casa abandonada con apagón real, mapa impreso Grid-Keypad y misiones tácticas 10v10 y 5v5." />
+  <meta property="og:image" content="./01-milsim-principal-10vs10/img/op-02-apagon-nocturno.png" />
+  <link rel="stylesheet" href="./web/styles.css" />
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR HUD + PROGRESO -->
+  <header class="hud-nav">
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scrollBar"></div>
+    </div>
+    <div class="hud-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-dot"></span>
+        <span>OP. TIBANÁ // MILSIM</span>
+      </a>
+      <nav class="hud-links" aria-label="Secciones principales">
+        <a href="#terreno">Terreno Real</a>
+        <a href="#mapa-squad">Mapa Squad</a>
+        <a href="#milsim-10v10">Milsim 10v10</a>
+        <a href="#submisiones-5v5">Escuadras 5v5</a>
+        <a href="#cronograma">Plan 4 Horas</a>
+      </nav>
+      <div class="hud-meta">
+        <span class="altimeter-pill" id="altimeterReadout">COTA 2108 m s.n.m.</span>
+        <button type="button" class="btn-share" id="shareBtn">Compartir</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+
+    <!-- ==================== HERO + MAQUETA SATELITAL 3D ==================== -->
+    <section class="section hero">
+      <div class="hero-top">
+        <span class="eyebrow">Tibaná, Boyacá • 5.3478°N, 73.3784°W • Inmersión Táctica</span>
+        <h1>Una Película de Fuerzas Especiales <span class="gradient-txt">En Montaña Real</span></h1>
+        <p class="lead">
+          No necesitas ser gamer ni militar: diseñamos una jornada de <strong>4 horas (tarde + noche)</strong> con réplicas de Gelsoft, mapas impresos por cuadrantes, una casa abandonada con corte real de energía y misiones conectadas para <strong>20 jugadores</strong>.
+        </p>
+        <div class="hero-badges">
+          <div class="kpi-pill">👥 Máx. <strong>20 Jugadores</strong> (10 vs 10)</div>
+          <div class="kpi-pill">📐 Polígono Real <strong>210m × 150m</strong> (~1.6 ha)</div>
+          <div class="kpi-pill">⛰️ Altitud <strong>2.108 → 2.087 m</strong> (10% pendiente)</div>
+          <div class="kpi-pill">🌑 Modo <strong>Apagón Nocturno</strong> + Campamento</div>
+        </div>
+      </div>
+
+      <!-- MAQUETA 3D INTERACTIVA -->
+      <div class="diorama-wrapper">
+        <div class="diorama-controls">
+          <div class="diorama-hint">
+            <span>🧭 <strong>Maqueta 3D Interactiva:</strong> Mueve el cursor/dedo sobre el terreno o toca cada marcador flotante.</span>
+          </div>
+          <div class="mode-toggle-group" role="group" aria-label="Iluminación de la maqueta">
+            <button type="button" class="btn-mode active" id="btnModeDay">☀️ Vista Día</button>
+            <button type="button" class="btn-mode night-btn" id="btnModeNight">🌑 Simular Apagón Nocturno</button>
+          </div>
+        </div>
+
+        <div class="diorama-stage" id="dioramaStage">
+          <div class="slab-shadow"></div>
+          <div class="slab-base"></div>
+
+          <div class="slab-map">
+            <img src="./mapaDelimitado.png" alt="Terreno satelital delimitado en Tibaná, Boyacá" fetchpriority="high" />
+            <div class="house-night-glow"></div>
+          </div>
+
+          <div class="slab-hologrid" aria-hidden="true"></div>
+
+          <!-- Marcadores 3D flotantes sobre coordenadas verificadas del polígono -->
+          <button type="button" class="pin-3d active" style="--px: 31%; --py: 33%; --pin-color: #38bdf8;"
+            data-title="1. Potrero Oeste Alto (Cuadrantes A1 / B1)"
+            data-desc="Punto más alto del lote con dominio visual hacia el camino. Zona ideal de despliegue occidental y maniobras abiertas."
+            data-alt="Altitud Real: 2.108 m s.n.m. (+18m sobre la Casa)">
+            A1 • Potrero Alto (2.108m)
+          </button>
+
+          <button type="button" class="pin-3d" style="--px: 31.6%; --py: 47%; --pin-color: #4ade80;"
+            data-title="2. Islas de Árboles (Cuadrante A2 - Tecla 3)"
+            data-desc="Búnker natural de árboles en medio del potrero. Cobertura clave para reagrupar escuadras de 5 antes de cruzar el camino."
+            data-alt="Altitud Real: 2.106 m s.n.m.">
+            A2-3 • Islas Árboles
+          </button>
+
+          <button type="button" class="pin-3d" style="--px: 47.2%; --py: 59.5%; --pin-color: #facc15;"
+            data-title="3. Camino Blanco en 'L' (Cuadrantes C1 → B2-6 → C3)"
+            data-desc="Trocha veredal real que parte el mapa en dos mitades. Funciona como frontera táctica, línea de fuego abierta y ruta de convoyes."
+            data-alt="Altitud Real: 2.101 m s.n.m. (Terraza Central)">
+            B2-6 • Camino en "L"
+          </button>
+
+          <button type="button" class="pin-3d" style="--px: 61.5%; --py: 43%; --pin-color: #4ade80;"
+            data-title="4. Bosque y Matorral Denso Norte (C2-2 / C2-3)"
+            data-desc="Vegetación cerrada a corta distancia (10–15 m, rango letal en Gelsoft). Perfecto para infiltración sigilosa y emboscadas con linternas."
+            data-alt="Altitud Real: 2.092 m s.n.m.">
+            C2-2 • Bosque Norte
+          </button>
+
+          <button type="button" class="pin-3d" style="--px: 63.1%; --py: 58.6%; --pin-color: #f87171;"
+            data-title="5. Casa Abandonada CQB (Cuadrante C2 - Tecla 6)"
+            data-desc="El objetivo estrella: estructura real rodeada de árboles donde podemos cortar la energía en vivo durante la operación nocturna."
+            data-alt="Altitud Real: 2.090 m s.n.m. (CQB Principal)">
+            C2-6 • Casa Abandonada
+          </button>
+
+          <button type="button" class="pin-3d" style="--px: 74.2%; --py: 82.5%; --pin-color: #00e1ff;"
+            data-title="6. Claro Sur-Este / Campamento Seguro (D3-5)"
+            data-desc="Explanada limpia y abrigada del viento en la cota baja. Ideal para Zona Verde de comida (0 disparos adentro) o extracción VIP."
+            data-alt="Altitud Real: 2.087 m s.n.m. (Cota Baja)">
+            D3-5 • Claro Sur / Camp
+          </button>
+
+          <div class="elevation-bar-3d">
+            <span>◀ OESTE ALTO: 2.108 m</span>
+            <span>DESNIVEL REAL DEM: Δ 21m (~10% PENDIENTE)</span>
+            <span>SURESTE BAJO: 2.087 m ▶</span>
+          </div>
+        </div>
+
+        <div class="pin-info-bar" aria-live="polite">
+          <div>
+            <div class="pin-info-title" id="pinTitle">1. Potrero Oeste Alto (Cuadrantes A1 / B1)</div>
+            <div class="pin-info-desc" id="pinDesc">Punto más alto del lote con dominio visual hacia el camino. Zona ideal de despliegue occidental y maniobras abiertas.</div>
+          </div>
+          <div class="pin-info-alt" id="pinAlt">Altitud Real: 2.108 m s.n.m. (+18m sobre la Casa)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN TERRENO REAL & REGLAS LITE ==================== -->
+    <section class="section" id="terreno">
+      <div class="section-header">
+        <span class="eyebrow green">Topografía Satelital Copernicus DEM + Física Gelsoft</span>
+        <h2>¿Por qué este terreno es perfecto para 20 personas?</h2>
+        <p>Medimos la elevación y dimensiones reales del lote para que las réplicas de Gelsoft (15–22 m de alcance) brillen al máximo sin caminatas eternas.</p>
+      </div>
+
+      <div class="terrain-grid">
+        <article class="tilt-card">
+          <div class="stat-value">210 × 150 m</div>
+          <h3>El "Punto Dulce" (~1.6 ha)</h3>
+          <p>Cruzar el mapa toma 3–4 minutos tácticos: suficientemente grande para necesitar mapa y flanqueos, pero compacto para escuchar los tiros de tu otra escuadra.</p>
+        </article>
+
+        <article class="tilt-card">
+          <div class="stat-value amber">Δ 21 Metros</div>
+          <h3>Pendiente Real Jugable (~10%)</h3>
+          <p>Baja suave de Oeste (<strong>2.108 m</strong>) a Sureste (<strong>2.087 m</strong>). Da ventaja de altura real sin agotar físicamente a personas que no hacen deporte extremo.</p>
+        </article>
+
+        <article class="tilt-card">
+          <div class="stat-value green">(5 + 5) vs (5 + 5)</div>
+          <h3>Milsim Lite + Médico (15s)</h3>
+          <p>Cada bando de 10 se divide en 2 escuadras de 5. Al primer impacto quedas herido pidiendo <em>"¡Médico!"</em> y un compañero te venda en 15 seg con cinta blanca.</p>
+        </article>
+
+        <article class="tilt-card">
+          <div class="stat-value red">10–12 °C Noche</div>
+          <h3>Campamento Seguro + Frío Andino</h3>
+          <p>Zona Verde sagrada para comer algo caliente sin gafas (0 disparos adentro), con opción de sirena y tregua de 60s para defender trincheras a 25 metros.</p>
+        </article>
+      </div>
+
+      <!-- Perfil de Elevación Oeste -> Este -->
+      <div class="elevation-profile-box">
+        <div class="elevation-profile-hdr">
+          <h3>⛰️ Corte Topográfico Real del Polígono (Oeste → Este / Sureste)</h3>
+          <span class="tag-chip amber">Datos Reales de Elevación Satelital (m s.n.m.)</span>
+        </div>
+        <svg class="elevation-svg" viewBox="0 0 900 185" role="img" aria-label="Perfil de elevación desde Potrero Oeste 2108m hasta Claro Sur 2087m">
+          <defs>
+            <linearGradient id="slopeGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.42" />
+              <stop offset="48%" stop-color="#facc15" stop-opacity="0.35" />
+              <stop offset="76%" stop-color="#f87171" stop-opacity="0.38" />
+              <stop offset="100%" stop-color="#4ade80" stop-opacity="0.38" />
+            </linearGradient>
+          </defs>
+          <line x1="40" y1="150" x2="860" y2="150" stroke="rgba(148,163,184,0.25)" stroke-dasharray="5 5" />
+          <path d="M 50 42 L 240 52 L 430 74 L 650 116 L 850 132 L 850 150 L 50 150 Z" fill="url(#slopeGrad)" />
+          <path d="M 50 42 L 240 52 L 430 74 L 650 116 L 850 132" fill="none" stroke="#00e1ff" stroke-width="4" />
+
+          <circle cx="50" cy="42" r="6" fill="#38bdf8" />
+          <text x="50" y="26" fill="#f8fafc" font-size="13" font-weight="bold">Potrero Alto (2.108m)</text>
+
+          <circle cx="240" cy="52" r="6" fill="#4ade80" />
+          <text x="195" y="36" fill="#4ade80" font-size="13" font-weight="bold">Islas A2-3 (2.106m)</text>
+
+          <circle cx="430" cy="74" r="6" fill="#facc15" />
+          <text x="372" y="58" fill="#facc15" font-size="13" font-weight="bold">Camino Blanco (2.101m)</text>
+
+          <circle cx="650" cy="116" r="7" fill="#f87171" />
+          <text x="580" y="98" fill="#f87171" font-size="13" font-weight="bold">Casa C2-6 (2.090m)</text>
+
+          <circle cx="850" cy="132" r="6" fill="#00e1ff" />
+          <text x="725" y="116" fill="#00e1ff" font-size="13" font-weight="bold">Claro Sur D3 (2.087m)</text>
+
+          <text x="450" y="174" text-anchor="middle" fill="#94a3b8" font-size="12">Distancia horizontal ~210 metros • Alcance efectivo Gelsoft = ~20 metros (1 sub-cuadro del mapa)</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== SISTEMA DE MAPA IMPRESO SQUAD ==================== -->
+    <section class="section" id="mapa-squad">
+      <div class="map-showcase">
+        <div class="mission-visual" data-zoom-src="./00-terreno-mapa-y-logistica/img/ejemplo-zoom-keypad-c2.png" data-zoom-title="Cómo leer el Mapa Impreso Grid-Keypad">
+          <img src="./00-terreno-mapa-y-logistica/img/ejemplo-zoom-keypad-c2.png" alt="Tutorial visual del mapa impreso Grid-Keypad en cuadrante C2" loading="lazy" decoding="async" />
+          <span class="zoom-hint">🔍 Toca para ampliar</span>
+        </div>
+        <div class="mission-body">
+          <span class="eyebrow amber">Navegación Táctica en 60 Segundos</span>
+          <h3>Mapa Impreso Estilo <em>Squad</em> (Adaptado a Celular)</h3>
+          <p class="mission-pitch">
+            Cada escuadra de 5 recibe un <strong>mapa plastificado + marcador borrable</strong>. Para que cualquier invitado no-gamer lo entienda al instante, usamos el orden del teclado del teléfono (<code>1-2-3</code> arriba):
+          </p>
+          <ul class="quick-steps">
+            <li><strong>Cuadro Grande (<code>A1</code> a <code>D3</code>):</strong> Mide ~50×50 m para mover escuadras completas.</li>
+            <li><strong>Tecla <code>1</code> al <code>9</code> (~17 m):</strong> Exactamente el rango efectivo de disparo Gelsoft. Decir <em>"¡Contacto en C2 - 6!"</em> clava la ubicación en la Casa Abandonada.</li>
+            <li><strong>Modo Nocturno:</strong> Se lee con mini-linterna de filtro rojo para no regalar tu posición en la montaña.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN PRINCIPAL: MILSIM 10 vs 10 ==================== -->
+    <section class="section" id="milsim-10v10">
+      <div class="section-header">
+        <span class="eyebrow">El Corazón del Evento • Duración 50–60 Min c/u</span>
+        <h2>Las 4 Grandes Operaciones Milsim (10 vs 10)</h2>
+        <p>Partidas largas y cinematográficas donde los 10 jugadores de cada bando coordinan sus dos escuadras de 5 con misiones conectadas.</p>
+      </div>
+
+      <div class="missions-stack">
+
+        <!-- OP 01 -->
+        <article class="mission-3d-row">
+          <div class="mission-visual" data-zoom-src="./01-milsim-principal-10vs10/img/op-01-frente-dividido.png" data-zoom-title="Operación 01: Frente Dividido (10 vs 10)">
+            <img src="./01-milsim-principal-10vs10/img/op-01-frente-dividido.png" alt="Mapa táctico Operación Frente Dividido" loading="lazy" decoding="async" />
+            <span class="zoom-hint">🔍 Ampliar mapa</span>
+          </div>
+          <div class="mission-body">
+            <div class="op-code">OPERACIÓN 01 // DÍA O ATARDECER</div>
+            <h3>Frente Dividido: Dos 5v5 → Asedio Total 10v10</h3>
+            <div class="meta-tags">
+              <span class="tag-chip cyan">👥 10 vs 10 (Dividido en 5+5)</span>
+              <span class="tag-chip amber">⏱️ 60 Minutos</span>
+              <span class="tag-chip green">🔑 2 Llaves + Caja Negra</span>
+            </div>
+            <p class="mission-pitch">
+              La Casa Abandonada guarda una Caja Negra con dos candados. Lanzarse de frente es inútil: primero hay que ganar dos duelos por escuadras en el terreno exterior.
+            </p>
+            <ul class="quick-steps">
+              <li><strong>Min 0–30 (Dos 5 vs 5 simultáneos):</strong> <em>Alfa</em> pelea en el Bosque Norte (<code>C2-2</code>) por la Llave 1 mientras <em>Bravo</em> pelea en el Camino (<code>B2-6</code>) por la Llave 2.</li>
+              <li><strong>Min 30–60 (Pinza 10 vs 10):</strong> Ambas escuadras se unen para asediar la Casa (<code>C2-6</code>), abrir la Caja Negra y extraerla.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- OP 02 (NOCTURNA ESTRELLA) -->
+        <article class="mission-3d-row night-special">
+          <div class="mission-visual" data-zoom-src="./01-milsim-principal-10vs10/img/op-02-apagon-nocturno.png" data-zoom-title="Operación 02: Protocolo Apagón (Blackout Nocturno)">
+            <img src="./01-milsim-principal-10vs10/img/op-02-apagon-nocturno.png" alt="Mapa nocturno Operación Protocolo Apagón" loading="lazy" decoding="async" />
+            <span class="zoom-hint">🔍 Ampliar mapa</span>
+          </div>
+          <div class="mission-body">
+            <div class="op-code" style="color: var(--amber);">OPERACIÓN 02 // ESTRELLA NOCTURNA CON CORTE DE LUZ REAL</div>
+            <h3>Protocolo Apagón (<em>Blackout</em>)</h3>
+            <div class="meta-tags">
+              <span class="tag-chip amber">🌑 Noche Cerrada + Linternas</span>
+              <span class="tag-chip cyan">⏱️ 60 Minutos</span>
+              <span class="tag-chip green">⚡ Apagón Real en la Casa</span>
+            </div>
+            <p class="mission-pitch">
+              La Casa Abandonada inicia iluminada en medio de la oscuridad de Tibaná. Una escuadra se infiltra a oscuras para sabotear la energía y desatar el asalto final.
+            </p>
+            <ul class="quick-steps">
+              <li><strong>Sabotaje Exterior:</strong> 5 infiltradores buscan apagar 2 Nodos luminosos (<code>C2-2</code> y <code>B2-6</code>) vigilados por patrullas.</li>
+              <li><strong>¡Corte de Energía Real!:</strong> Al caer ambos nodos, se corta la luz real de la Casa, suena alarma y los 10 atacantes entran con haces de linterna a extraer el maletín.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- OP 03 -->
+        <article class="mission-3d-row">
+          <div class="mission-visual" data-zoom-src="./01-milsim-principal-10vs10/img/op-03-doble-filo.png" data-zoom-title="Operación 03: Doble Filo (Ataque y Defensa Simultánea)">
+            <img src="./01-milsim-principal-10vs10/img/op-03-doble-filo.png" alt="Mapa táctico Operación Doble Filo" loading="lazy" decoding="async" />
+            <span class="zoom-hint">🔍 Ampliar mapa</span>
+          </div>
+          <div class="mission-body">
+            <div class="op-code">OPERACIÓN 03 // SIMÉTRICA DINÁMICA</div>
+            <h3>Doble Filo: Ataque y Defensa al Mismo Tiempo</h3>
+            <div class="meta-tags">
+              <span class="tag-chip purple">⚖️ Simétrico (Cero Tiempos Muertos)</span>
+              <span class="tag-chip cyan">⏱️ 50–60 Minutos</span>
+              <span class="tag-chip amber">📦 Suministros por Coordenada</span>
+            </div>
+            <p class="mission-pitch">
+              El Camino Blanco es la frontera: nadie se aburre solo defendiendo porque ambos equipos deben proteger su base mientras infiltran el lado enemigo.
+            </p>
+            <ul class="quick-steps">
+              <li><strong>Dilema Táctico:</strong> Cada bando reparte sus 10 jugadores entre defender su base (Islas <code>A2-3</code> vs Casa <code>C2-6</code>) y cruzar a robar suministros rivales.</li>
+              <li><strong>Caídas Aéreas en Vivo:</strong> Cada 15 min se anuncia por radio una caja sorpresa (ej. <code>B1-9</code>), obligando a leer el mapa rápido y desviar patrullas.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- OP 04 -->
+        <article class="mission-3d-row">
+          <div class="mission-visual" data-zoom-src="./01-milsim-principal-10vs10/img/op-04-lineas-repliegue.png" data-zoom-title="Operación 04: Líneas de Repliegue (3 Sectores)">
+            <img src="./01-milsim-principal-10vs10/img/op-04-lineas-repliegue.png" alt="Mapa táctico Operación Líneas de Repliegue" loading="lazy" decoding="async" />
+            <span class="zoom-hint">🔍 Ampliar mapa</span>
+          </div>
+          <div class="mission-body">
+            <div class="op-code">OPERACIÓN 04 // CAMPAÑA PROGRESIVA (ESTILO INVASION)</div>
+            <h3>Líneas de Repliegue: Asedio en 3 Sectores</h3>
+            <div class="meta-tags">
+              <span class="tag-chip cyan">🚩 3 Trincheras Encadenadas</span>
+              <span class="tag-chip amber">⏱️ 60 Minutos</span>
+              <span class="tag-chip green">🧭 Ideal para Principiantes</span>
+            </div>
+            <p class="mission-pitch">
+              Una batalla frontal que recorre el 100% de la finca bajando desde la cota alta (2.108 m) hasta el último bastión en la Casa Abandonada.
+            </p>
+            <ul class="quick-steps">
+              <li><strong>Avance Escalonado:</strong> Sector 1 en Islas (<code>A2-3</code>) → Sector 2 cruzando el Camino Blanco hacia el Bosque (<code>C2-2</code>) → Sector 3 final en la Casa (<code>C2-6</code>).</li>
+              <li><strong>Frente Claro:</strong> Cada vez que cae un sector hay 2 min de reagrupación para que nadie se pierda y la acción sea intensa de principio a fin.</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN SUBMISIONES 5 vs 5 ==================== -->
+    <section class="section" id="submisiones-5v5">
+      <div class="section-header">
+        <span class="eyebrow amber">Misiones de Escuadra • 15–20 Minutos</span>
+        <h2>Submisiones Tácticas 5 vs 5</h2>
+        <p>Diseñadas con doble propósito: se pueden jugar como <strong>rondas tácticas cortas</strong> por la tarde, o <strong>incrustadas dentro de los 10 vs 10</strong> para ganar ventajas reales para todo tu equipo.</p>
+      </div>
+
+      <div class="submissions-grid">
+
+        <!-- SUB 01 -->
+        <article class="sub-card">
+          <div class="sub-img-wrap" data-zoom-src="./02-submisiones-escuadras-5vs5/img/mision-01-rescate-rehen.png" data-zoom-title="Submisión 01: Rescate de Rehén VIP (5 vs 5)">
+            <img src="./02-submisiones-escuadras-5vs5/img/mision-01-rescate-rehen.png" alt="Diagrama Rescate de Rehén 5 vs 5" loading="lazy" decoding="async" />
+            <span class="zoom-hint">🔍 Ver táctico</span>
+          </div>
+          <div class="sub-content">
+            <div class="meta-tags">
+              <span class="tag-chip green">5 vs 5 • 15 Min</span>
+              <span class="tag-chip amber">CQB + Sigilo</span>
+            </div>
+            <h3>01. Rescate de Rehén VIP</h3>
+            <p>Prohibido ejecutar al rehén gratis y regla anti-campeo: <strong>máximo 2 guardias adentro</strong> de la Casa y 3 patrullando afuera. Para extraerlo hay que llevarlo con una mano en el hombro hasta el Camino Blanco.</p>
+            <div class="sub-hook">🔗 <strong>En un 10v10:</strong> Mientras Alfa rescata al VIP, Bravo asegura la zona de extracción en <code>C2-4</code>.</div>
+          </div>
+        </article>
+
+        <!-- SUB 02 -->
+        <article class="sub-card">
+          <div class="sub-img-wrap" data-zoom-src="./02-submisiones-escuadras-5vs5/img/mision-02-search-destroy.png" data-zoom-title="Submisión 02: Search & Destroy (5 vs 5)">
+            <img src="./02-submisiones-escuadras-5vs5/img/mision-02-search-destroy.png" alt="Diagrama Search and Destroy 5 vs 5" loading="lazy" decoding="async" />
+            <span class="zoom-hint">🔍 Ver táctico</span>
+          </div>
+          <div class="sub-content">
+            <div class="meta-tags">
+              <span class="tag-chip amber">5 vs 5 • 12–15 Min</span>
+              <span class="tag-chip cyan">1 Vida + 1 Médico</span>
+            </div>
+            <h3>02. Search &amp; Destroy (Sabotaje)</h3>
+            <p>Un maletín con temporizador sonoro real a 3 minutos (o luz intermitente de noche). Dos objetivos a ~45 metros (Casa <code>C2-6</code> y Bosque <code>C2-2</code>) ideales para hacer fintas y rotaciones rápidas.</p>
+            <div class="sub-hook">🔗 <strong>En un 10v10:</strong> Destruir la antena enemiga deja al otro bando sin refuerzos por 10 min.</div>
+          </div>
+        </article>
+
+        <!-- SUB 03 -->
+        <article class="sub-card">
+          <div class="sub-img-wrap" data-zoom-src="./02-submisiones-escuadras-5vs5/img/mision-03-emboscada-convoy.png" data-zoom-title="Submisión 03: Emboscada al Convoy (5 vs 5)">
+            <img src="./02-submisiones-escuadras-5vs5/img/mision-03-emboscada-convoy.png" alt="Diagrama Emboscada al Convoy 5 vs 5" loading="lazy" decoding="async" />
+            <span class="zoom-hint">🔍 Ver táctico</span>
+          </div>
+          <div class="sub-content">
+            <div class="meta-tags">
+              <span class="tag-chip amber">5 vs 5 • 15 Min</span>
+              <span class="tag-chip purple">Trocha en "L"</span>
+            </div>
+            <h3>03. Emboscada al Convoy</h3>
+            <p>Escoltar una <strong>caja pesada real</strong> (requiere 2 manos, impidiendo disparar al portador) por todo el Camino Blanco desde <code>C1-7</code> hasta <code>C3-5</code> mientras 5 rivales tienden una emboscada desde el matorral.</p>
+            <div class="sub-hook">🔗 <strong>En un 10v10:</strong> Quien asegure la caja gana recarga completa de gel y vendas extra para sus 10 jugadores.</div>
+          </div>
+        </article>
+
+        <!-- SUB 04 -->
+        <article class="sub-card">
+          <div class="sub-img-wrap" data-zoom-src="./02-submisiones-escuadras-5vs5/img/mision-04-reconocimiento-codigos.png" data-zoom-title="Submisión 04: Reconocimiento Fantasma (5 vs 5)">
+            <img src="./02-submisiones-escuadras-5vs5/img/mision-04-reconocimiento-codigos.png" alt="Diagrama Reconocimiento y Códigos 5 vs 5" loading="lazy" decoding="async" />
+            <span class="zoom-hint">🔍 Ver táctico</span>
+          </div>
+          <div class="sub-content">
+            <div class="meta-tags">
+              <span class="tag-chip cyan">5 vs 5 • 15–20 Min</span>
+              <span class="tag-chip green">Día o Noche</span>
+            </div>
+            <h3>04. Reconocimiento y Códigos</h3>
+            <p>Navegación pura con el mapa impreso: hallar y anotar 4 placas reflectivas ocultas en coordenadas exactas (<code>A2-5</code>, <code>B1-9</code>, <code>C2-2</code>, <code>D3-4</code>) cruzándose en silencio con la patrulla enemiga.</p>
+            <div class="sub-hook">🔗 <strong>En un 10v10:</strong> Los 4 dígitos desbloquean el candado físico de la Caja Negra principal.</div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== CRONOGRAMA DE 4 HORAS ==================== -->
+    <section class="section" id="cronograma">
+      <div class="section-header">
+        <span class="eyebrow green">Experiencia Completa • Ritmo Ideal</span>
+        <h2>Así se viven las 4 Horas de Operación</h2>
+        <p>Pensado de menos a más para que cualquier invitado aprenda sin estrés, coma caliente al anochecer y cierre con la máxima inmersión nocturna.</p>
+      </div>
+
+      <div class="timeline-row">
+        <div class="time-step">
+          <div class="time-badge">BLOQUE 1 • LUZ DÍA (35 MIN)</div>
+          <h4>Calentamiento y Terreno</h4>
+          <p>Briefing de 2 minutos con el mapa impreso y rondas rápidas para soltar piernas, probar el alcance del Gelsoft y conocer los límites.</p>
+        </div>
+        <div class="time-step">
+          <div class="time-badge">BLOQUE 2 • ATARDECER (45 MIN)</div>
+          <h4>Submisiones 5 vs 5</h4>
+          <p>Duelos tácticos por escuadras (Rescate de Rehén, Convoy o Search &amp; Destroy) aplicando roles y curaciones de Médico.</p>
+        </div>
+        <div class="time-step">
+          <div class="time-badge">BLOQUE 3 • TRANSICIÓN (35 MIN)</div>
+          <h4>Campamento Central</h4>
+          <p>Comida caliente y descanso sin gafas en la Zona Verde segura mientras cae la noche en Tibaná y cada bando traza su plan nocturno.</p>
+        </div>
+        <div class="time-step">
+          <div class="time-badge">BLOQUE 4 • NOCHE (60–75 MIN)</div>
+          <h4>Gran Milsim 10 vs 10 Blackout</h4>
+          <p>La operación estelar combinando frentes 5v5, sabotaje de luz real en la Casa Abandonada y extracción con linternas.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>Proyecto Milsim Gelsoft — Tibaná, Boyacá</strong> • Planeación táctica para 20 jugadores • Toca cualquier mapa para inspeccionarlo en alta resolución.</p>
+  </footer>
+
+  <!-- MODAL NATIVO <dialog> PARA ZOOM DE MAPAS EN CELULAR Y PC -->
+  <dialog class="map-modal" id="mapModal" aria-labelledby="modalTitle">
+    <div class="modal-inner">
+      <div class="modal-bar">
+        <span class="modal-title" id="modalTitle">Tablero Táctico</span>
+        <button type="button" class="modal-close" id="modalClose">✕ Cerrar</button>
+      </div>
+      <div class="modal-img-scroll">
+        <img src="" alt="" id="modalImg" />
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./web/app.js" defer></script>
+</body>
+</html>
